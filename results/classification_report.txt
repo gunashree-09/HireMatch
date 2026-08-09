@@ -1,0 +1,16 @@
+Random Forest Evaluation
+
+Accuracy : 0.5432
+Precision: 0.5426
+Recall   : 0.5432
+F1 Score : 0.5425
+
+               precision    recall  f1-score   support
+
+     Good Fit       0.56      0.53      0.55       160
+       No Fit       0.57      0.62      0.59       159
+Potential Fit       0.51      0.50      0.50       213
+
+     accuracy                           0.54       532
+    macro avg       0.55      0.55      0.55       532
+ weighted avg       0.54      0.54      0.54       532
