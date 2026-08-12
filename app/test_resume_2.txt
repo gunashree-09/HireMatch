@@ -1,0 +1,10 @@
+Python Developer with 2 years of experience.
+
+Skills:
+Python
+SQL
+REST API
+Git
+Docker
+
+Experience building web applications using Python and Flask.

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>HireMatch — Results</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+
+<!-- ========================================================= -->
+<!-- NAVBAR -->
+<!-- ========================================================= -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-mark">
+            HM
+        </div>
+
+        <div>
+
+            <div class="brand-name">
+                HireMatch
+            </div>
+
+            <div class="brand-subtitle">
+                AI candidate screening
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="themeToggle"
+        class="theme-toggle"
+        type="button"
+    >
+        ☀️
+    </button>
+
+</nav>
+
+
+<main class="page">
+
+
+    <!-- ===================================================== -->
+    <!-- RESULTS HEADER -->
+    <!-- ===================================================== -->
+
+    <section class="results-hero">
+
+        <div>
+
+            <div class="eyebrow">
+
+                <span class="status-dot"></span>
+
+                SCREENING COMPLETE
+
+            </div>
+
+            <h1>
+                Candidate ranking
+            </h1>
+
+            <p>
+                Your strongest matches are ready for review.
+            </p>
+
+        </div>
+
+
+        <div class="results-actions">
+
+            <a
+                href="/"
+                class="secondary-button"
+            >
+                ← Screen again
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- CANDIDATES -->
+    <!-- ===================================================== -->
+
+    <section>
+
+        {% if results %}
+
+            {% for candidate in results %}
+
+            <article
+                class="candidate-card reveal"
+            >
+
+                <div class="candidate-top">
+
+
+                    <div class="rank-badge">
+
+                        #{{ candidate.rank }}
+
+                    </div>
+
+
+                    <div class="candidate-info">
+
+                        <div class="candidate-name">
+
+                            {{ candidate.filename }}
+
+                        </div>
+
+
+                        <span class="fit-label">
+
+                            {{ candidate.fit_label }}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="candidate-score">
+
+                        <strong>
+                            {{ candidate.match_score }}%
+                        </strong>
+
+                        <span>
+                            overall match
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Score bar -->
+
+                <div class="score-bar">
+
+                    <div
+    class="score-fill"
+    style="--score: {{ candidate.match_score }}%;"
+                    ></div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- Metrics -->
+                <!-- ================================================= -->
+
+                <div class="result-metrics">
+
+                    <div class="result-metric">
+
+                        <span>
+                            SKILL COVERAGE
+                        </span>
+
+                        <strong>
+                            {{ candidate.skill_match_percentage }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-metric">
+
+                        <span>
+                            SEMANTIC MATCH
+                        </span>
+
+                        <strong>
+                            {{ candidate.semantic_score }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-metric">
+
+                        <span>
+                            ML SCORE
+                        </span>
+
+                        <strong>
+                            {{ candidate.rf_score }}%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- Matched Skills -->
+                <!-- ================================================= -->
+
+                <div class="skill-section">
+
+                    <h3>
+                        MATCHED SKILLS
+                    </h3>
+
+
+                    {% if candidate.matched_skills %}
+
+                    <div class="skill-pills">
+
+                        {% for skill in candidate.matched_skills %}
+
+                        <span class="skill-pill matched">
+
+                            ✓ {{ skill }}
+
+                        </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+
+                    <span class="skill-pill missing">
+                        No matching skills detected
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- Missing Skills -->
+                <!-- ================================================= -->
+
+                <div class="skill-section">
+
+                    <h3>
+                        SKILL GAPS
+                    </h3>
+
+
+                    {% if candidate.missing_skills %}
+
+                    <div class="skill-pills">
+
+                        {% for skill in candidate.missing_skills %}
+
+                        <span class="skill-pill missing">
+
+                            ⚠ {{ skill }}
+
+                        </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+
+                    <span class="skill-pill matched">
+                        ✓ No significant skill gaps
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- Expand -->
+                <!-- ================================================= -->
+
+                <button
+                    type="button"
+                    class="expand-button"
+                    data-target="analysis-{{ loop.index }}"
+                >
+                    View full analysis ↓
+                </button>
+
+
+                <div
+                    id="analysis-{{ loop.index }}"
+                    class="analysis"
+                >
+
+                    <div class="analysis-summary">
+
+                        {{ candidate.summary }}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <div class="panel">
+
+                <h2>
+                    No candidates found
+                </h2>
+
+                <p>
+                    Try uploading some resumes and screening again.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+</main>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+</body>
+
+</html>

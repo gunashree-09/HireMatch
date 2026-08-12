@@ -1,0 +1,10 @@
+Frontend Developer with 3 years of experience.
+
+Skills:
+JavaScript
+React
+HTML
+CSS
+Angular
+
+Experience building responsive web applications.

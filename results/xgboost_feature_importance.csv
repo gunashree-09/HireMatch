@@ -1,5 +1,0 @@
-Feature,Importance
-sbert_norm,0.36333132
-tfidf_norm,0.22473133
-combined_score,0.22303501
-glove_norm,0.18890233

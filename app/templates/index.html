@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>HireMatch AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+
+<!-- ========================================================= -->
+<!-- NAVBAR -->
+<!-- ========================================================= -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-mark">
+            HM
+        </div>
+
+        <div>
+
+            <div class="brand-name">
+                HireMatch
+            </div>
+
+            <div class="brand-subtitle">
+                AI candidate screening
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="themeToggle"
+        class="theme-toggle"
+        type="button"
+    >
+        ☀️
+    </button>
+
+</nav>
+
+
+<!-- ========================================================= -->
+<!-- HERO -->
+<!-- ========================================================= -->
+
+<main class="page">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            <span class="status-dot"></span>
+            INTELLIGENT RECRUITING
+        </div>
+
+        <h1>
+            Find the right
+            <span>candidate faster.</span>
+        </h1>
+
+        <p>
+            Screen resumes against your job description using
+            semantic matching, machine learning and skill-gap
+            analysis.
+        </p>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- SCREENING FORM -->
+    <!-- ===================================================== -->
+
+    <form
+        id="screenForm"
+        action="/screen"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <div class="workspace">
+
+
+            <!-- ================================================= -->
+            <!-- JD CARD -->
+            <!-- ================================================= -->
+
+            <section class="panel jd-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+                        <h2>
+                            Job description
+                        </h2>
+
+                        <p>
+                            Tell HireMatch what you're looking for.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <textarea
+                    id="jobDescription"
+                    name="job_description"
+                    placeholder="Paste the job description here...
+
+Example:
+Looking for a Python Backend Developer with experience in SQL, REST APIs, Docker and AWS..."
+                    required
+                ></textarea>
+
+
+                <div class="textarea-footer">
+
+                    <span id="charCount">
+                        0 characters
+                    </span>
+
+                    <span>
+                        AI will identify required skills
+                    </span>
+
+                </div>
+
+
+                <div class="preset-header">
+
+                    <span>
+                        Quick start
+                    </span>
+
+                    <span class="muted">
+                        Use a preset role
+                    </span>
+
+                </div>
+
+
+                <div class="preset-list">
+
+                    <button
+                        type="button"
+                        class="preset-role"
+                        data-role="Software Engineer"
+                    >
+                        Software Engineer
+                    </button>
+
+                    <button
+                        type="button"
+                        class="preset-role"
+                        data-role="Data Scientist"
+                    >
+                        Data Scientist
+                    </button>
+
+                    <button
+                        type="button"
+                        class="preset-role"
+                        data-role="DevOps Engineer"
+                    >
+                        DevOps
+                    </button>
+
+                    <button
+                        type="button"
+                        class="preset-role"
+                        data-role="Frontend Developer"
+                    >
+                        Frontend
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- RESUME CARD -->
+            <!-- ================================================= -->
+
+            <section class="panel resume-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+                        <h2>
+                            Candidate resumes
+                        </h2>
+
+                        <p>
+                            Upload the resumes you want to screen.
+                        </p>
+
+                    </div>
+
+
+                    <div class="resume-count">
+
+                        <strong id="fileCount">
+                            0
+                        </strong>
+
+                        <span>
+                            resumes
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <label
+                    for="resumeInput"
+                    class="drop-zone"
+                    id="dropZone"
+                >
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <div class="upload-title">
+                        Drop resumes here
+                    </div>
+
+                    <div class="upload-subtitle">
+                        or click to browse
+                    </div>
+
+                    <div class="upload-meta">
+                        PDF or TXT · multiple files supported
+                    </div>
+
+                    <input
+                        type="file"
+                        id="resumeInput"
+                        name="resumes"
+                        accept=".pdf,.txt"
+                        multiple
+                        hidden
+                    >
+
+                </label>
+
+
+                <div
+                    id="fileList"
+                    class="file-list"
+                >
+
+                    <div class="empty-files">
+                        No resumes selected yet
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ===================================================== -->
+        <!-- CONTROLS -->
+        <!-- ===================================================== -->
+
+        <section class="control-panel">
+
+            <div class="control-info">
+
+                <div class="control-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>
+                        Ready to screen
+                    </strong>
+
+                    <span>
+                        HireMatch will rank candidates by overall
+                        match, semantic similarity and skill coverage.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="controls">
+
+    <div class="top-k-control">
+
+        <span class="top-k-label">
+            Show top
+        </span>
+
+        <div class="stepper">
+
+            <button
+                type="button"
+                id="decreaseTopK"
+                class="stepper-button"
+            >
+                −
+            </button>
+
+            <input
+                type="number"
+                id="topKNumber"
+                name="top_k"
+                value="10"
+                min="1"
+                max="100"
+            >
+
+            <button
+                type="button"
+                id="increaseTopK"
+                class="stepper-button"
+            >
+                +
+            </button>
+
+        </div>
+
+        <span class="top-k-label">
+            candidates
+        </span>
+
+    </div>
+
+
+    <button
+        type="submit"
+        id="screenButton"
+        class="screen-button"
+    >
+        <span>
+            Screen candidates
+        </span>
+
+        <span class="button-arrow">
+            →
+        </span>
+    </button>
+
+</div>
+
+        </section>
+
+    </form>
+
+
+    <!-- ===================================================== -->
+    <!-- TRUST STRIP -->
+    <!-- ===================================================== -->
+
+    <section class="trust-strip">
+
+        <div>
+            <strong>3</strong>
+            similarity signals
+        </div>
+
+        <div>
+            <strong>AI</strong>
+            candidate ranking
+        </div>
+
+        <div>
+            <strong>Skill</strong>
+            gap analysis
+        </div>
+
+        <div>
+            <strong>Top-K</strong>
+            recommendations
+        </div>
+
+    </section>
+
+</main>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+</body>
+
+</html>

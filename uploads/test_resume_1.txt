@@ -1,0 +1,13 @@
+Python Backend Developer with 4 years of experience.
+
+Skills:
+Python
+SQL
+REST API
+Docker
+AWS
+Git
+Machine Learning
+Kubernetes
+
+Experience building scalable backend applications and REST APIs.
